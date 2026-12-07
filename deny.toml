@@ -13,7 +13,9 @@ yanked = "deny"
 # unavoidable transitive unmaintained advisories from failing the gate;
 # vulnerability and unsoundness advisories remain errors by default.
 unmaintained = "none"
-ignore = []
+ignore = [
+  { id = "RUSTSEC-2026-0620", reason = "There is not a fix available yet; comes from ic-agent 0.50" },
+]
 
 [licenses]
 unused-allowed-license = "allow"
