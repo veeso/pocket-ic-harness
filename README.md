@@ -24,6 +24,52 @@ with PocketIC:
 
 ## Quick Start
 
+### Requirements
+
+Install the tools needed to build and test your canisters:
+
+- A Rust toolchain, installed with [rustup](https://rustup.rs).
+- The `wasm32-unknown-unknown` target, to compile canisters to WASM:
+
+  ```bash
+  rustup target add wasm32-unknown-unknown
+  ```
+
+- [ic-wasm](https://github.com/dfinity/ic-wasm), to shrink and optimize the
+  canister WASM. Install it with the shell script:
+
+  ```bash
+  curl --proto '=https' --tlsv1.2 -LsSf https://github.com/dfinity/ic-wasm/releases/latest/download/ic-wasm-installer.sh | sh
+  ```
+
+  Or with npm or Homebrew:
+
+  ```bash
+  npm install -g @icp-sdk/ic-wasm
+  brew install ic-wasm
+  ```
+
+- `gzip`, to compress the WASM before it is installed. It is usually
+  pre-installed.
+- [icp-cli](https://github.com/dfinity/icp-cli), optional, if you build and
+  deploy your canisters with it. It is the successor of `dfx`, which is no
+  longer maintained. See the
+  [icp-cli installation guide](https://github.com/dfinity/icp-cli/blob/main/docs/guides/installation.md).
+
+The PocketIC server binary does not need to be installed: the harness downloads
+it on first use. To use your own binary, set the `POCKET_IC_BIN` environment
+variable to its path. Only Linux and macOS are supported.
+
+A typical build of a canister looks like this:
+
+```bash
+cargo build -p my-canister --target wasm32-unknown-unknown --release
+ic-wasm target/wasm32-unknown-unknown/release/my_canister.wasm -o my_canister.wasm shrink
+gzip -k my_canister.wasm
+```
+
+### Usage
+
 Add to your `Cargo.toml`:
 
 ```toml
