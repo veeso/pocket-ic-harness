@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented in this file.
 
+## 16.1.0
+
+Released on 2026-12-07
+
+### Fixed
+
+- bump pocket-ic version to v16.1.0
+
 ## 16.0.0
 
 Released on 2026-10-07
