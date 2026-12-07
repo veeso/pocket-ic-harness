@@ -7,7 +7,10 @@ use flate2::read::GzDecoder;
 pub use pocket_ic::PocketIcBuilder;
 use tokio::sync::OnceCell;
 
-const POCKET_IC_SERVER_VERSION: &str = "16.0.0";
+/// The version of the PocketIC server to use.
+///
+/// See latest at <https://github.com/dfinity/pocketic/releases/latest>
+const POCKET_IC_SERVER_VERSION: &str = "16.1.0";
 const POCKET_IC_BIN: &str = "POCKET_IC_BIN";
 
 /// Returns a [`PocketIcBuilder`] ready to be configured.

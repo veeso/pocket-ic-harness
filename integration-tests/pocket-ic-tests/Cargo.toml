@@ -10,5 +10,7 @@ rust-version = { workspace = true }
 candid = { workspace = true, features = ["value"] }
 pocket-ic-harness = { workspace = true }
 serde = { workspace = true, features = ["derive"] }
-test-canister = { workspace = true }
 tokio = { workspace = true, features = ["full"] }
+
+[dev-dependencies]
+test-canister = { workspace = true }
